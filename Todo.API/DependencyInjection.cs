@@ -1,4 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Todo.Application;
+using Todo.Application.Contracts;
+using Todo.Application.Implementation;
+using Todo.Domain.RepositoryInterface;
+using Todo.Infrastructure;
 using Todo.Infrastructure.Persistence.Entities;
 
 namespace Todo.API
@@ -13,6 +18,20 @@ namespace Todo.API
             {
                 options.UseSqlServer(connectionString);
             });
+
+            // register automapper only at infra layer
+            services.AddAutoMapper(typeof(InfraAssemblyMarker).Assembly);
+
+            services.AddScoped<IUserRepository, IUserRepository>();
+
+            return services;
+        }
+
+        public static IServiceCollection AddApplication(this IServiceCollection services)
+        {
+            services.AddAutoMapper(typeof(ApplicationLayerMarker).Assembly);
+
+            services.AddScoped<IUserService, UserService>();
 
             return services;
         }

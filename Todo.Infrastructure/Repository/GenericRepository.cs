@@ -22,7 +22,7 @@ namespace Todo.Infrastructure.Repository
 
         public async Task AddAsync(TDomain domain)
         {
-            var entity = _mapper.Map<TEntity>(domain); // domain --> enttity
+            var entity = _mapper.Map<TEntity>(domain); // domain --> entity
 
             await _todoAppDbContext.Set<TEntity>().AddAsync(entity);
         }
